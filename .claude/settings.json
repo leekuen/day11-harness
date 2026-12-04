@@ -20,7 +20,21 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/ticket-gate.mjs"]
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/ticket-gate.mjs"
+            ]
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/push-gate.mjs"
+            ]
           }
         ]
       }
