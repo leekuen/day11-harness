@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node check.mjs)",
+      "Bash(git status)",
+      "Bash(git diff)"
+    ],
+    "deny": [
+      "Bash(rm *)",
+      "PowerShell(Remove-Item *)",
+      "Read(./.env)",
+      "Edit(./site/event-config.js)"
+    ]
+  }
+}
