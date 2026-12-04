@@ -19,6 +19,11 @@ function validateSignup(data, config) {
   } else if (people > config.maxPerSignup) {
     errors.push("每筆報名最多 " + config.maxPerSignup + " 人");
   }
+  // 備註選填；去掉前後空白後最多 100 字（Array.from 讓表情符號也算 1 個字）
+  var note = String(data.note || "").trim();
+  if (Array.from(note).length > 100) {
+    errors.push("備註最多 100 字");
+  }
   return errors;
 }
 
@@ -51,6 +56,7 @@ if (typeof document !== "undefined") {
       name: form.elements.name.value,
       email: form.elements.email.value,
       people: form.elements.people.value,
+      note: form.elements.note.value,
     };
     var errors = validateSignup(data, EVENT_CONFIG);
     if (errors.length > 0) {
