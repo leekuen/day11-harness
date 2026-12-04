@@ -93,6 +93,49 @@ check("確認訊息有姓名、活動名稱與人數", () => {
   return missing.length ? `確認訊息少了：${missing.join("、")}` : "";
 });
 
+// ── T-01 備註字數限制 ──
+
+// 用假的 document 載入 app.js，模擬在瀏覽器裡填表、按送出
+function submitForm(values) {
+  const el = (extra = {}) => ({ textContent: "", hidden: true, value: "", ...extra });
+  let onSubmit = null;
+  const form = {
+    elements: Object.fromEntries(Object.entries(values).map(([k, v]) => [k, { value: String(v) }])),
+    addEventListener: (type, fn) => { if (type === "submit") onSubmit = fn; },
+  };
+  const nodes = { "signup-form": form, "form-error": el(), confirmation: el(), "event-name": el(), "event-info": el(), people: el() };
+  const context = vm.createContext({ document: { getElementById: (id) => nodes[id] } });
+  vm.runInContext(read("event-config.js"), context, { filename: "site/event-config.js" });
+  vm.runInContext(read("app.js"), context, { filename: "site/app.js" });
+  if (!onSubmit) throw new Error("app.js 沒有接上送出按鈕");
+  onSubmit({ preventDefault() {} });
+  return { error: nodes["form-error"], confirmation: nodes.confirmation };
+}
+
+check("T-01 表單有「備註」欄位", () => {
+  const html = read("index.html");
+  const field = /<(?:textarea|input)\b[^>]*\bname="note"[^>]*>/.exec(html)?.[0];
+  if (!field) return "index.html 找不到 name=\"note\" 的欄位";
+  const id = /\bid="([^"]+)"/.exec(field)?.[1];
+  const label = new RegExp(`<label\\b[^>]*\\bfor="${id}"[^>]*>([^<]*)<`).exec(html)?.[1] ?? "";
+  return label.includes("備註") ? "" : `備註欄位的 label 沒有寫「備註」：${label}`;
+});
+
+check("T-01 備註超過 100 字，送出不會成功，並顯示提示", () => {
+  const { error, confirmation } = submitForm({ ...valid, note: "字".repeat(101) });
+  if (!confirmation.hidden) return "101 字卻顯示了報名成功";
+  if (error.hidden || !error.textContent.includes("備註")) return `沒有顯示備註的提示：「${error.textContent}」`;
+  return "";
+});
+
+check("T-01 備註 100 字以內，可以正常送出", () => {
+  for (const note of ["", "字".repeat(100), "😀".repeat(100)]) {
+    const { error, confirmation } = submitForm({ ...valid, note });
+    if (confirmation.hidden || !error.hidden) return `備註 ${Array.from(note).length} 字卻送不出去：「${error.textContent}」`;
+  }
+  return "";
+});
+
 if (failed > 0) {
   console.log(`[check] 失敗：${failed} 項沒過`);
   process.exit(1);
