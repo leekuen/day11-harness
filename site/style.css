@@ -1,52 +1,156 @@
 :root {
   color-scheme: light dark;
   font-family: system-ui, -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.6;
+
+  --accent: #e08a1e;
+  --accent-strong: #b86a0c;
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --text: #2b2620;
+  --muted: #6f665b;
+  --border: #ddd4c7;
+  --error-bg: #fdecea;
+  --error-text: #b3261e;
+  --ok-bg: #e7f4ea;
+  --ok-text: #1d5b2e;
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #f0a040;
+    --accent-strong: #f6b866;
+    --bg: #1b1916;
+    --card: #26231f;
+    --text: #f1ece4;
+    --muted: #b3a998;
+    --border: #4a443b;
+    --error-bg: #3d1f1c;
+    --error-text: #ffb4a9;
+    --ok-bg: #1e3524;
+    --ok-text: #a6dcb3;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 24px 16px;
+  background: var(--bg);
+  color: var(--text);
 }
-main {
-  max-width: 480px;
+
+/* 頂部活動資訊 */
+.hero {
+  padding: 48px 16px 88px;
+  background: linear-gradient(135deg, #f6b552 0%, #e08a1e 100%);
+  color: #fff;
+}
+.hero-inner {
+  max-width: 520px;
   margin: 0 auto;
 }
-h1 {
-  font-size: 1.5rem;
+.brand {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  opacity: 0.9;
 }
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+.event-info {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+/* 報名表卡片 */
+main {
+  max-width: 520px;
+  margin: -56px auto 0;
+  padding: 0 16px;
+}
+.card {
+  padding: 28px 24px;
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.card h2 {
+  margin: 0 0 20px;
+  font-size: 1.15rem;
+}
+
 .field {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 label {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   font-weight: 600;
+  font-size: 0.95rem;
 }
-input,
-textarea {
-  box-sizing: border-box;
+input {
   width: 100%;
-  padding: 8px 10px;
+  padding: 10px 12px;
   font: inherit;
-  border: 1px solid #888;
-  border-radius: 6px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(224, 138, 30, 0.25);
+}
+
 button {
-  padding: 10px 20px;
+  width: 100%;
+  padding: 12px 20px;
   font: inherit;
+  font-weight: 600;
   border: 0;
-  border-radius: 6px;
-  background: #0b63ce;
+  border-radius: 8px;
+  background: var(--accent);
   color: #fff;
   cursor: pointer;
+  transition: background 0.15s;
 }
+button:hover {
+  background: var(--accent-strong);
+}
+button:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
 .error {
-  color: #c62828;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--error-bg);
+  color: var(--error-text);
 }
 .confirmation {
-  margin-top: 24px;
-  padding: 12px 16px;
-  border-radius: 6px;
-  background: #e6f4ea;
-  color: #14532d;
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
   white-space: pre-line;
+}
+
+.footer {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
